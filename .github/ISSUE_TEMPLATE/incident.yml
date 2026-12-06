@@ -1,0 +1,45 @@
+name: "障害引継ぎ・再発防止"
+description: "通常運用で2回失敗した案件を改善担当へ引き継ぐ"
+title: "[INC] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Publicリポジトリです。秘密・個人情報・非公開ログ・サーバー内部情報を書かないでください。"
+  - type: input
+    id: source
+    attributes:
+      label: "対象サイト・元作業ID"
+      description: "公開可能な管理IDのみ"
+      placeholder: "conoha / WORK-..."
+    validations:
+      required: true
+  - type: input
+    id: attempts
+    attributes:
+      label: "通常タスク失敗回数"
+      placeholder: "2"
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: "期待結果と実際の障害"
+      description: "機密を除いた再現条件・現象"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "影響範囲と安全確認"
+      description: "他サイト、既存記事、公開・削除リスク"
+  - type: textarea
+    id: rootcause
+    attributes:
+      label: "根本原因・修正・再発防止"
+      description: "調査中は未確定と記載"
+  - type: textarea
+    id: verification
+    attributes:
+      label: "実測検証・読戻し・元台帳反映"
+      description: "コミット・PR・非機密証跡・復帰判定"
